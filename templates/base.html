@@ -5,8 +5,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>
-            {% block title %}
-            {% endblock %}
+            Sala de Leitura - {% block title %}{% endblock %}
         </title>
         <link rel="stylesheet" href="{% static 'style.css' %}">
         <script src="{% static 'script.js' %}" defer></script>
@@ -25,18 +24,25 @@
         {% endif %}
 
         <header>
-            {% block header %}
-            {% endblock %}
+            <div class="header">
+                {% block header %}
+                {% endblock %}
+            </div>
         </header>
         
         <main>
-            {% block content %}
-            {% endblock %}
+            <div class="content">
+                {% block content %}
+                {% endblock %}
+            </div>
         </main>
 
         <footer>
-            {% block footer %}
-            {% endblock %}
+            <div class="footer">
+                {% block footer %}
+                    <p>©2025 - E. E. Profª Silvana Evangelista</p>
+                {% endblock %}
+            </div>
         </footer>
     </body>
 </html>

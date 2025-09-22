@@ -4,10 +4,10 @@
     --color-bg: #F5F7FA;           /* Fundo claro */
     --color-text: #223A5E;         /* Texto principal */
     --color-accent: #5B9BD5;       /* Azul claro para acentos */
-    --color-success: #dff0d8;
-    --color-error: #f2dede;
-    --color-warning: #fcf8e3;
-    --color-info: #d9edf7;
+    --color-success: #dff0d8;      /* Mensagem de sucesso */
+    --color-error: #f2dede;        /* Mensagem de erro */
+    --color-warning: #fcf8e3;      /* Mensagem de aviso */
+    --color-info: #d9edf7;         /* Mensagem informativa */
 }
 
 body {
@@ -185,8 +185,7 @@ body {
     margin: 2rem auto;
     background: #fff;
     border-radius: 16px;
-    box-shadow: 0 2px 12px rgba(34, 58, 94, 0.10);
-    padding: 2rem 1.5rem;
+    padding: 1rem 1.5rem;
     display: flex;
     flex-direction: column;
     align-items: center; /* Centraliza conteúdo */
@@ -244,7 +243,7 @@ body {
     display: flex;
     gap: 1rem;
     margin-top: 1rem;
-    justify-content: center;
+    justify-content: space-between;
     width: 100%;
 }
 
@@ -290,6 +289,19 @@ body {
     background: #f5f7fa;
 }
 
+.listar-table th:nth-child(4), td:nth-child(4) {
+    width: 18%;
+}
+
+.listar-table td:nth-child(4) {
+    text-align: center;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary);
+}
+
 .material-icons {
     vertical-align: middle;
     cursor: pointer;
@@ -306,11 +318,37 @@ body {
     margin-top: 1rem;
 }
 
-.content {
-    max-width: 600px;
+.header {
+    display: flex;
+    flex-direction: column;
+    max-width: 800px;
     margin: 2rem auto;
-    padding: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 2rem;
     background: #fff;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(75, 63, 114, 0.08);
+}
+
+.content {
+    max-width: 800px;
+    margin: 2rem auto;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 2rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(75, 63, 114, 0.08);
+}
+
+.footer {
+    text-align: center;
+    padding: 1rem;
+    background: var(--color-primary);
+    color: #fff;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    box-sizing: border-box;
 }

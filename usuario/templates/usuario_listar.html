@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
 
 {% block title %}
-    Usuários
+    Usuários Cadastrados
 {% endblock %}
 
 {% block header %}
-    <h1>Usuários cadastrados</h1>
+    <h1>Usuários Cadastrados</h1>
 {% endblock %}
 
 {% block content %}
@@ -14,7 +14,6 @@
         <thead>
             <tr>
                 <th>Nome</th>
-                <th>E-mail</th>
                 <th>Perfil</th>
                 <th>Turma</th>
                 <th>Ações</th>
@@ -24,7 +23,6 @@
             {% for usuario in usuarios %}
             <tr>
                 <td>{{ usuario.user.first_name }} {{ usuario.user.last_name }}</td>
-                <td>{{ usuario.user.email }}</td>
                 <td>{{ usuario.get_perfil_display }}</td>
                 <td>
                     {% if usuario.turma %}
@@ -33,7 +31,7 @@
                         -
                     {% endif %}
                 </td>
-                <td>
+                <td class="table-actions">
                     <a href="{% url 'usuario_exibir' usuario.id %}" title="Ver">
                         <span class="material-icons">visibility</span>
                     </a>
@@ -52,5 +50,6 @@
             {% endfor %}
         </tbody>
     </table>
+    <a href="{% url 'usuario_cadastrar' %}" class="btn">Cadastrar novo usuário</a>
 </div>
 {% endblock %}

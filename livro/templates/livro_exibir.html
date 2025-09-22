@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Dados do Livro
+{% endblock %}
+
+{% block header %}
+    <h1>Dados do Livro</h1>
+{% endblock %}
+
+{% block content %}
+<div class="usuario-dados-card">
+    <div class="usuario-dados-header">
+        {% if livro.imagem %}
+            <img src="{{ livro.imagem.url }}" alt="Imagem do livro" class="usuario-dados-avatar">
+        {% else %}
+            <span class="material-icons usuario-dados-avatar" style="font-size:80px;">book_2</span>
+        {% endif %}
+        <div>
+            <h2>{{ livro.titulo }}</h2>
+        </div>
+    </div>
+    <ul class="usuario-dados-list">
+        <li><strong>Autor</strong> {{ livro.autor }}</li>
+        <p><strong>Status:</strong> {{ livro.get_status_display }}</p>
+        <p><strong>Gênero:</strong> {{ livro.genero }}</p>
+        <p><strong>Editora:</strong> {{ livro.editora }}</p>
+        <p><strong>Tombo:</strong> {{ livro.tombo }}</p>
+        <p><strong>ISBN:</strong> {{ livro.isbn }}</p>
+        <p><strong>Local:</strong> {{ livro.local }}</p>
+        <p><strong>Data de Entrada:</strong> {{ livro.data_entrada }}</p>
+    </ul>
+    <div class="usuario-dados-actions">
+        <a href="{% url 'livro_atualizar' livro.id %}" class="btn">Editar livro</a>
+        <form method="post" action="{% url 'livro_excluir' livro.id %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger" onclick="return confirm('Tem certeza que deseja excluir esse livro? Esta ação não pode ser desfeita.');">
+                Excluir livro
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

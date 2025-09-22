@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Livros Cadastrados
+{% endblock %}
+
+{% block header %}
+    <h1>Livros Cadastrados</h1>
+{% endblock %}
+
+{% block content %}
+<div class="listar-card">
+    <table class="listar-table">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Gênero</th>
+                <th>Local</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for livro in livros %}
+            <tr>
+                <td>{{ livro.titulo }}</td>
+                <td>{{ livro.genero }}</td>
+                <td>{{ livro.local }}</td>
+                <td class="table-actions">
+                    <a href="{% url 'livro_exibir' livro.id %}" title="Ver">
+                        <span class="material-icons">visibility</span>
+                    </a>
+                    <a href="{% url 'livro_atualizar' livro.id %}" title="Editar">
+                        <span class="material-icons">edit</span>
+                    </a>
+                    <a href="{% url 'livro_excluir' livro.id %}" title="Excluir" onclick="return confirm('Tem certeza que deseja excluir este usuário?');">
+                        <span class="material-icons">delete</span>
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">Nenhum livro cadastrado...</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{% url 'livro_cadastrar' %}" class="btn">Cadastrar novo livro</a>
+</div>
+{% endblock %}
